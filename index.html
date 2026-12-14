@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invitation · Nous Deux</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --ground:#F5F3F9; --card:#fff; --ink:#1E1630; --muted:#5E5770; --line:#E6E1EF; --accent:#7C3AED; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: var(--ground); color: var(--ink);
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; padding: 24px; }
+  main { width: 100%; max-width: 420px; background: var(--card); border-radius: 24px; padding: 28px 24px; text-align: center; }
+  .icon { width: 72px; height: 72px; border-radius: 17px; background: var(--accent); position: relative; margin: 0 auto 16px; }
+  .icon::before, .icon::after { content: ""; position: absolute; top: 19px; width: 34px; height: 34px; border-radius: 50%; }
+  .icon::before { left: 11px; background: #fff; }
+  .icon::after { left: 27px; background: #1E1630; opacity: .85; }
+  h1 { margin: 0 0 6px; font-size: 24px; line-height: 1.2; }
+  p { margin: 0 0 16px; color: var(--muted); font-size: 16px; }
+  .btn { display: block; width: 100%; padding: 15px 16px; border-radius: 14px; font-size: 17px; font-weight: 600; text-decoration: none; margin-bottom: 10px; }
+  .primary { background: var(--accent); color: #fff; }
+  .secondary { background: var(--ground); color: var(--accent); }
+  .code { display: inline-block; font-family: ui-monospace, Menlo, monospace; font-size: 22px; font-weight: 700; letter-spacing: 3px;
+          color: var(--ink); background: var(--ground); border: 1px solid var(--line); border-radius: 12px; padding: 8px 16px; margin: 4px 0 18px; }
+  small { display: block; color: var(--muted); font-size: 13px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="icon" role="img" aria-label="Icône de Nous Deux"></div>
+  <div id="ok" hidden>
+    <h1>Tu es invité</h1>
+    <p>Ouvre l'invitation dans l'app Nous Deux pour voir l'événement et répondre.</p>
+    <div class="code" id="code"></div>
+    <a class="btn primary" id="open" href="#">Ouvrir dans Nous Deux</a>
+    <a class="btn secondary" href="https://apps.apple.com/app/id6839136952">Installer l'app</a>
+    <small>Pas d'iPhone ou pas envie d'installer l'app ? Réponds simplement par message à la personne qui t'invite.</small>
+  </div>
+  <div id="ko" hidden>
+    <h1>Lien incomplet</h1>
+    <p>Ce lien d'invitation ne contient pas de code. Demande à la personne qui t'invite de te le renvoyer.</p>
+    <a class="btn secondary" href="https://apps.apple.com/app/id6839136952">Voir l'app Nous Deux</a>
+  </div>
+</main>
+<script>
+  // Le code vient de l'adresse (?c=ABC123). Seuls les lettres et les chiffres sont gardés.
+  var raw = new URLSearchParams(location.search).get("c") || "";
+  var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+  if (code.length === 6) {
+    document.getElementById("code").textContent = code;
+    document.getElementById("open").href = "nousdeux://invite?code=" + code;
+    document.getElementById("ok").hidden = false;
+  } else {
+    document.getElementById("ko").hidden = false;
+  }
+</script>
+</body>
+</html>
